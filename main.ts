@@ -1,1 +1,1 @@
-import F from"node:fs";let{MAKEFUN_INPUT_DIR:a="/input",MAKEFUN_OUTPUT_DIR:b="/output"}=process.env,c=F.readdirSync(a)[0],d=F.readFileSync(a+"/"+c,"utf8").split("\n").slice(1).map(l=>l.replace(/(.)\1*/g,(m,c)=>m.length+c)).join("\n");F.writeFileSync(b+"/"+c.slice(0,-2)+"out",d);
+import F from"node:fs";let{MAKEFUN_INPUT_DIR:a="/input",MAKEFUN_OUTPUT_DIR:b="/output"}=process.env,c=F.readdirSync(a)+"";F.writeFileSync(b+"/"+c.slice(0,-2)+"out",F.readFileSync(a+"/"+c,"utf8").replace(/^\d+\n|(.)\1*/g,(m,c)=>m.length+c||""));
